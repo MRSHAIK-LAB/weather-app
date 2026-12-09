@@ -24,7 +24,7 @@ A production-ready full-stack Weather Intelligence & Historical Records web appl
 ---
 
 
->## Screenshots
+## Screenshots
 
 Screenshots of the deployed application will be added here.
 
@@ -90,7 +90,7 @@ flowchart LR
 
 ### Backend (Tech Assessment 2)
 - **RESTful FastAPI Service** under `/api` with interactive OpenAPI docs at `/docs`.
-- **Database Persistence (`weather_records`)**: SQLAlchemy models supporting SQLite locally (`weather.db`) and PostgreSQL in production (`DATABASE_URL` with automatic `postgres://` → `postgresql://` normalization).
+- **Database Persistence (`weather_records`)**: SQLAlchemy models supporting SQLite locally (`weather.db`) and PostgreSQL support through the `DATABASE_URL` environment variable.
 - **Full CRUD + Search/Sort/Pagination**: Create, read, update (re-validating & re-fetching on date/location edits), and delete saved records.
 - **5-Format Data Export**: Export all or selected (`?ids=1,2,3`) records as **JSON**, **CSV**, **XML**, **Markdown**, and **PDF** (ReportLab) with proper `Content-Type` and `Content-Disposition` headers.
 - **Production Hardening**: Pydantic v2 validation, uniform `{ "error", "detail" }` error responses, global exception handlers, and `pytest` unit/integration suite.
