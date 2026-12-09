@@ -2,7 +2,7 @@
 
 **Assessments completed: Tech Assessment 1 and Tech Assessment 2 (Full Stack)**  
 **Developer:** SHAIK CHARAN  
-**Repository:** [https://github.com/MRSHAIK-LAB/weather-app-pm-accelerator](https://github.com/MRSHAIK-LAB/weather-app-pm-accelerator)
+**Repository:** [https://github.com/MRSHAIK-LAB/weather-app-pm-accelerator](https://github.com/MRSHAIK-LAB/weather-app)
 
 A production-ready full-stack Weather Intelligence & Historical Records web application built with **React + Vite** (frontend) and **FastAPI + SQLAlchemy** (backend). It aggregates real-time forecasts, historical climate archives, air quality metrics, live precipitation radar, location travel videos, AI-assisted weather briefings, and multi-format data exports.
 
