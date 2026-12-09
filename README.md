@@ -2,8 +2,7 @@
 
 **Assessments completed: Tech Assessment 1 and Tech Assessment 2 (Full Stack)**  
 **Developer:** SHAIK CHARAN  
-**Repository:** [https://github.com/MRSHAIK-LAB/weather-app-pm-accelerator](https://github.com/MRSHAIK-LAB/weather-app)
-
+**Repository:** [MRSHAIK-LAB/weather-app](https://github.com/MRSHAIK-LAB/weather-app)
 A production-ready full-stack Weather Intelligence & Historical Records web application built with **React + Vite** (frontend) and **FastAPI + SQLAlchemy** (backend). It aggregates real-time forecasts, historical climate archives, air quality metrics, live precipitation radar, location travel videos, AI-assisted weather briefings, and multi-format data exports.
 
 ---
@@ -24,13 +23,10 @@ A production-ready full-stack Weather Intelligence & Historical Records web appl
 
 ---
 
-## Screenshots
 
-> _Replace placeholders below with screenshots after deployment:_
+>## Screenshots
 
-- **Weather Dashboard (Desktop & Mobile):** `![Dashboard Screenshot](./docs/screenshots/dashboard-placeholder.png)`
-- **48-Hour Hourly Chart & Rain Radar:** `![Forecast & Map Screenshot](./docs/screenshots/forecast-map-placeholder.png)`
-- **Saved Records, CRUD & Multi-Format Export:** `![Saved Records Screenshot](./docs/screenshots/saved-records-placeholder.png)`
+Screenshots of the deployed application will be added here.
 
 ---
 
@@ -122,7 +118,7 @@ Table: `weather_records`
 ## Tech Stack & Project Structure
 
 ```text
-weather-app-pm-accelerator/
+weather-app/
 ├── .github/workflows/ci.yml   # CI: backend pytest + frontend Vite build
 ├── render.yaml                # Render Blueprint (FastAPI + PostgreSQL)
 ├── run.bat / stop.bat         # Windows one-click launcher & stopper
@@ -155,8 +151,8 @@ weather-app-pm-accelerator/
 Make sure **Python 3.10+** and **Node.js 18+** are installed, then clone and run the launcher for your OS:
 
 ```bash
-git clone https://github.com/MRSHAIK-LAB/weather-app-pm-accelerator.git
-cd weather-app-pm-accelerator
+git clone https://github.com/MRSHAIK-LAB/weather-app.git
+cd weather-app
 ```
 
 - **Windows**: Double-click `run.bat` (or run `.\run.bat` in PowerShell / Command Prompt). To stop both servers, run `stop.bat`.
@@ -238,19 +234,44 @@ npm run dev
 
 ## Deployment (Render + Vercel)
 
-- **Live Frontend URL:** _`<https://your-vercel-app.vercel.app>`_
-- **Live Backend URL:** _`<https://your-render-service.onrender.com>`_
+### Live Production URLs
 
-### Backend on Render
-1. Push repository to GitHub (`MRSHAIK-LAB/weather-app-pm-accelerator`).
-2. Create a Blueprint from `render.yaml` (or create a Web Service + PostgreSQL database manually with Root Directory `backend`, Build `pip install -r requirements.txt`, Start `uvicorn app.main:app --host 0.0.0.0 --port $PORT`).
-3. Set `DATABASE_URL` (from Render Postgres), `ALLOWED_ORIGINS` (your Vercel URL), and optional `YOUTUBE_API_KEY`, `GOOGLE_MAPS_API_KEY`, `ANTHROPIC_API_KEY`.
+| Component | Platform | URL |
+|---|---|---|
+| Frontend | Vercel | https://weather-i4ydzbuna-shaikcharan69-2601.vercel.app |
+| Backend API | Render | https://aeropulse-weather-api.onrender.com |
+| API Documentation | FastAPI Swagger | https://aeropulse-weather-api.onrender.com/docs |
+| Health Check | FastAPI | https://aeropulse-weather-api.onrender.com/api/health |
 
-### Frontend on Vercel
-1. Import the GitHub repository on Vercel with **Root Directory** set to `frontend` and **Framework Preset** set to `Vite`.
-2. Set environment variable `VITE_API_BASE_URL` to your Render backend URL (e.g. `https://your-render-service.onrender.com`).
-3. Deploy, then update `ALLOWED_ORIGINS` on Render to include the deployed Vercel URL.
-4. _Note:_ Render free-tier services sleep after inactivity (~30–60s cold start). The frontend automatically retries and informs the user while waking up.
+### Backend Deployment on Render
+
+- **Repository:** `MRSHAIK-LAB/weather-app`
+- **Branch:** `main`
+- **Runtime:** Docker
+- **Root Directory:** `backend`
+- **Dockerfile:** `backend/Dockerfile`
+
+The backend is deployed as a Render Web Service and exposes the FastAPI REST API.
+
+### Frontend Deployment on Vercel
+
+- **Repository:** `MRSHAIK-LAB/weather-app`
+- **Branch:** `main`
+- **Root Directory:** `frontend`
+- **Framework:** Vite
+- **Build Command:** `npm run build`
+- **Output Directory:** `dist`
+
+Configure the following frontend environment variable:
+
+`VITE_API_BASE_URL=https://aeropulse-weather-api.onrender.com`
+
+The frontend communicates with the deployed FastAPI backend through this environment variable.
+
+### Deployment Notes
+
+Render free-tier services may experience cold starts after inactivity. External weather API providers may also apply rate limits. The application includes frontend/backend error handling for failed requests.
+
 
 ---
 
@@ -282,5 +303,11 @@ npm run dev
 
 ## Demo Video & Repository Access
 
-- **Demo Video Link:** _`<Add Loom / YouTube unlisted demo link here>`_
-- **Repository Visibility:** This repository ([https://github.com/MRSHAIK-LAB/weather-app-pm-accelerator](https://github.com/MRSHAIK-LAB/weather-app-pm-accelerator)) is **public**. *(If ever switched to private, share access with `community@pmaccelerator.io` and `hr@pmaccelerator.io`.)*
+- **Live Application:** https://weather-i4ydzbuna-shaikcharan69-2601.vercel.app
+- **Backend API:** https://aeropulse-weather-api.onrender.com
+- **API Documentation:** https://aeropulse-weather-api.onrender.com/docs
+- **GitHub Repository:** https://github.com/MRSHAIK-LAB/weather-app
+- **Repository Visibility:** Public
+- **Demo Video Link:** Add your Loom or YouTube Unlisted video link here.
+
+The source code is publicly accessible through GitHub.
