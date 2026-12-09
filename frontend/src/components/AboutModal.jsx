@@ -97,8 +97,6 @@ export default function AboutModal({ isOpen, onClose }) {
           }}
         >
           <strong>Developer:</strong> SHAIK CHARAN
-          <br />
-          <strong>Scope:</strong> Tech Assessment 1 (Frontend) &amp; Tech Assessment 2 (Backend)
         </div>
       </div>
     </div>

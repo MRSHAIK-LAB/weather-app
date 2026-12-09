@@ -36,11 +36,8 @@ export default function Footer({ onOpenAbout }) {
           </p>
         </div>
         <div style={{ textAlign: "left" }}>
-          <p style={{ margin: "0 0 4px", fontWeight: 700, color: "var(--text-primary)" }}>
+          <p style={{ margin: 0, fontWeight: 700, color: "var(--text-primary)" }}>
             Developer: SHAIK CHARAN
-          </p>
-          <p style={{ margin: 0, fontSize: "0.8rem" }}>
-            PM Accelerator Tech Assessment 1 &amp; 2 (Full Stack)
           </p>
         </div>
       </div>
