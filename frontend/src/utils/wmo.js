@@ -1,22 +1,29 @@
-export function getWeatherTheme(code, isDay = true) {
-  const c = Number(code ?? 0);
+export function getWeatherScene(code, isDay = true) {
+  if (code === null || code === undefined) {
+    return "home";
+  }
+  const c = Number(code);
   if (c === 0 || c === 1) {
-    return isDay ? "weather-clear-day" : "weather-clear-night";
+    return isDay ? "clear-day" : "clear-night";
   }
   if (c === 2 || c === 3) {
-    return "weather-cloudy";
+    return "cloudy";
   }
   if (c === 45 || c === 48) {
-    return "weather-fog";
+    return "fog";
   }
   if ((c >= 51 && c <= 67) || (c >= 80 && c <= 82)) {
-    return "weather-rain";
+    return "rain";
   }
   if ((c >= 71 && c <= 77) || c === 85 || c === 86) {
-    return "weather-snow";
+    return "snow";
   }
   if (c >= 95) {
-    return "weather-storm";
+    return "storm";
   }
-  return isDay ? "weather-clear-day" : "weather-clear-night";
+  return isDay ? "clear-day" : "clear-night";
+}
+
+export function getWeatherTheme(code, isDay = true) {
+  return `weather-${getWeatherScene(code, isDay)}`;
 }

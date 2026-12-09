@@ -17,7 +17,9 @@ import LocationMap from "./components/LocationMap";
 import YouTubeVideos from "./components/YouTubeVideos";
 import CompareMode from "./components/CompareMode";
 import SavedRecordsPage from "./components/SavedRecordsPage";
-import { getWeatherTheme } from "./utils/wmo";
+import WeatherBackground from "./components/WeatherBackground";
+import HomeHero from "./components/HomeHero";
+import { getWeatherScene, getWeatherTheme } from "./utils/wmo";
 
 const STORAGE_UNIT = "pma_weather_unit";
 const STORAGE_THEME = "pma_weather_theme";
@@ -70,6 +72,7 @@ export default function App() {
 
   useEffect(() => {
     localStorage.setItem(STORAGE_THEME, theme);
+    document.documentElement.setAttribute("data-theme", theme);
   }, [theme]);
 
   useEffect(() => {
@@ -213,12 +216,16 @@ export default function App() {
     );
   };
 
+  const weatherScene = currentData?.current
+    ? getWeatherScene(currentData.current.weather_code, currentData.current.is_day)
+    : "home";
   const weatherThemeClass = currentData?.current
     ? getWeatherTheme(currentData.current.weather_code, currentData.current.is_day)
-    : "weather-clear-day";
+    : "weather-home";
 
   return (
     <div className={`app-shell ${weatherThemeClass}`} data-theme={theme}>
+      <WeatherBackground scene={weatherScene} />
       <Header
         activeTab={activeTab}
         onTabChange={setActiveTab}
@@ -263,30 +270,10 @@ export default function App() {
               {loading && <LoadingSkeleton />}
 
               {!loading && !currentData && (
-                <section className="card" aria-label="Welcome">
-                  <h2 style={{ marginTop: 0 }}>Real-Time Global Weather &amp; Travel Intelligence</h2>
-                  <p style={{ color: "var(--text-secondary)", maxWidth: 680 }}>
-                    Search any city, postal/zip code, landmark, address, or GPS coordinates
-                    (e.g. <code>12.97, 77.59</code> or <code>12.97N 77.59E</code>) to view live
-                    conditions, 5-day and 48-hour forecasts, air quality, rain radar, AI weather
-                    briefings, and travel videos.
-                  </p>
-                  <div className="quick-chips">
-                    <span style={{ fontSize: "0.8rem", fontWeight: 700, color: "var(--text-muted)" }}>
-                      Try searching:
-                    </span>
-                    {POPULAR_CITIES.map((city) => (
-                      <button
-                        key={city}
-                        type="button"
-                        className="chip"
-                        onClick={() => loadWeather({ q: city })}
-                      >
-                        {city}
-                      </button>
-                    ))}
-                  </div>
-                </section>
+                <HomeHero
+                  popularCities={POPULAR_CITIES}
+                  onQuickSearch={(city) => loadWeather({ q: city })}
+                />
               )}
 
               {!loading && currentData && (

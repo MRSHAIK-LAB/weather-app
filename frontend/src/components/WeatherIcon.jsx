@@ -22,41 +22,65 @@ export default function WeatherIcon({ code = 0, isDay = true, size = 64, label =
     >
       <defs>
         <linearGradient id="sunGrad" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#fde047" />
+          <stop offset="0%" stopColor="#fef08a" />
+          <stop offset="55%" stopColor="#fde047" />
           <stop offset="100%" stopColor="#f59e0b" />
         </linearGradient>
         <linearGradient id="cloudGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#f8fafc" />
+          <stop offset="0%" stopColor="#ffffff" />
           <stop offset="100%" stopColor="#cbd5e1" />
+        </linearGradient>
+        <linearGradient id="stormCloudGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#94a3b8" />
+          <stop offset="100%" stopColor="#475569" />
         </linearGradient>
       </defs>
 
-      {/* Sun or Moon */}
+      {/* Sun */}
       {(isClear || isPartlyCloudy) && isDay && (
         <g>
-          <circle cx={isPartlyCloudy ? 23 : 32} cy={isPartlyCloudy ? 23 : 32} r={isPartlyCloudy ? 10 : 13} fill="url(#sunGrad)" />
-          {[0, 45, 90, 135, 180, 225, 270, 315].map((angle) => {
-            const cx = isPartlyCloudy ? 23 : 32;
-            const cy = isPartlyCloudy ? 23 : 32;
-            const r1 = isPartlyCloudy ? 13 : 17;
-            const r2 = isPartlyCloudy ? 16 : 22;
-            const rad = (angle * Math.PI) / 180;
-            return (
-              <line
-                key={angle}
-                x1={cx + Math.cos(rad) * r1}
-                y1={cy + Math.sin(rad) * r1}
-                x2={cx + Math.cos(rad) * r2}
-                y2={cy + Math.sin(rad) * r2}
-                stroke="#f59e0b"
-                strokeWidth="2.4"
-                strokeLinecap="round"
-              />
-            );
-          })}
+          <circle
+            cx={isPartlyCloudy ? 23 : 32}
+            cy={isPartlyCloudy ? 23 : 32}
+            r={isPartlyCloudy ? 14 : 18}
+            fill="rgba(250, 204, 21, 0.22)"
+          />
+          <circle
+            cx={isPartlyCloudy ? 23 : 32}
+            cy={isPartlyCloudy ? 23 : 32}
+            r={isPartlyCloudy ? 10 : 13}
+            fill="url(#sunGrad)"
+          />
+          <g
+            className="icon-sun-rays"
+            style={{
+              transformOrigin: `${isPartlyCloudy ? 23 : 32}px ${isPartlyCloudy ? 23 : 32}px`,
+            }}
+          >
+            {[0, 45, 90, 135, 180, 225, 270, 315].map((angle) => {
+              const cx = isPartlyCloudy ? 23 : 32;
+              const cy = isPartlyCloudy ? 23 : 32;
+              const r1 = isPartlyCloudy ? 13 : 17;
+              const r2 = isPartlyCloudy ? 16 : 22;
+              const rad = (angle * Math.PI) / 180;
+              return (
+                <line
+                  key={angle}
+                  x1={cx + Math.cos(rad) * r1}
+                  y1={cy + Math.sin(rad) * r1}
+                  x2={cx + Math.cos(rad) * r2}
+                  y2={cy + Math.sin(rad) * r2}
+                  stroke="#f59e0b"
+                  strokeWidth="2.5"
+                  strokeLinecap="round"
+                />
+              );
+            })}
+          </g>
         </g>
       )}
 
+      {/* Moon & Stars */}
       {(isClear || isPartlyCloudy) && !isDay && (
         <g>
           <path
@@ -67,18 +91,18 @@ export default function WeatherIcon({ code = 0, isDay = true, size = 64, label =
             }
             fill="#e2e8f0"
           />
-          <circle cx="44" cy="18" r="1.5" fill="#fde047" />
-          <circle cx="20" cy="20" r="1.2" fill="#fde047" />
+          <circle className="icon-star-pulse" cx="44" cy="18" r="1.7" fill="#fde047" />
+          <circle className="icon-star-pulse" cx="20" cy="20" r="1.3" fill="#fde047" />
         </g>
       )}
 
       {/* Cloud base */}
       {(isPartlyCloudy || isOvercast || isRain || isSnow || isStorm) && (
-        <g>
+        <g className="icon-cloud-drift">
           <path
             d="M19 43h26a9 9 0 0 0 1.4-17.9A12 12 0 0 0 23 23a10 10 0 0 0-4 20z"
-            fill={isStorm ? "#94a3b8" : "url(#cloudGrad)"}
-            stroke="#94a3b8"
+            fill={isStorm ? "url(#stormCloudGrad)" : "url(#cloudGrad)"}
+            stroke={isStorm ? "#475569" : "#94a3b8"}
             strokeWidth="1.2"
           />
         </g>
@@ -86,7 +110,7 @@ export default function WeatherIcon({ code = 0, isDay = true, size = 64, label =
 
       {/* Fog */}
       {isFog && (
-        <g stroke="#94a3b8" strokeWidth="3.5" strokeLinecap="round">
+        <g className="icon-fog-slide" stroke="#94a3b8" strokeWidth="3.5" strokeLinecap="round">
           <line x1="14" y1="24" x2="50" y2="24" />
           <line x1="10" y1="32" x2="54" y2="32" />
           <line x1="16" y1="40" x2="48" y2="40" />
@@ -96,7 +120,7 @@ export default function WeatherIcon({ code = 0, isDay = true, size = 64, label =
 
       {/* Raindrops */}
       {isRain && (
-        <g stroke="#38bdf8" strokeWidth="2.8" strokeLinecap="round">
+        <g className="icon-rain-fall" stroke="#38bdf8" strokeWidth="2.8" strokeLinecap="round">
           <line x1="23" y1="47" x2="20" y2="55" />
           <line x1="33" y1="47" x2="30" y2="56" />
           <line x1="43" y1="47" x2="40" y2="55" />
@@ -105,16 +129,20 @@ export default function WeatherIcon({ code = 0, isDay = true, size = 64, label =
 
       {/* Snowflakes */}
       {isSnow && (
-        <g fill="#bae6fd">
-          <circle cx="23" cy="50" r="2.6" />
-          <circle cx="33" cy="53" r="2.6" />
-          <circle cx="43" cy="50" r="2.6" />
+        <g className="icon-snow-fall" fill="#bae6fd">
+          <circle cx="23" cy="50" r="2.7" />
+          <circle cx="33" cy="53" r="2.7" />
+          <circle cx="43" cy="50" r="2.7" />
         </g>
       )}
 
       {/* Lightning */}
       {isStorm && (
-        <polygon points="33,38 26,50 32,50 29,59 41,46 34,46" fill="#facc15" />
+        <polygon
+          className="icon-bolt-flash"
+          points="33,38 26,50 32,50 29,59 41,46 34,46"
+          fill="#facc15"
+        />
       )}
     </svg>
   );

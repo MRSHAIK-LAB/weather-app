@@ -64,12 +64,14 @@ export default function CurrentWeatherCard({
       </div>
 
       <div className="current-main">
-        <WeatherIcon
-          code={current.weather_code}
-          isDay={current.is_day}
-          size={82}
-          label={`${current.condition} icon`}
-        />
+        <div className="current-icon-halo">
+          <WeatherIcon
+            code={current.weather_code}
+            isDay={current.is_day}
+            size={96}
+            label={`${current.condition} icon`}
+          />
+        </div>
         <div className="temp-display">{formatTemp(current.temperature_c, unit, 1)}</div>
         <div className="condition-block">
           <span className="condition-label">{current.condition}</span>
