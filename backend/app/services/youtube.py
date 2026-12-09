@@ -1,3 +1,4 @@
+import html
 import logging
 from typing import List
 
@@ -32,12 +33,16 @@ async def get_travel_videos(query: str, max_results: int = 6) -> VideosResponse:
     if cached is not None:
         return cached
 
+    # Keep primary place + country (avoid noisy intermediate admin regions in YouTube search)
+    parts = [p.strip() for p in cleaned.split(",") if p.strip()]
+    search_place = f"{parts[0]} {parts[-1]}" if len(parts) >= 2 else cleaned
+
     try:
         data = await fetch_json(
             YOUTUBE_SEARCH_URL,
             params={
                 "part": "snippet",
-                "q": f"{cleaned} travel guide",
+                "q": f"{search_place} travel guide places to visit",
                 "type": "video",
                 "maxResults": min(max(max_results, 3), 6),
                 "safeSearch": "moderate",
@@ -73,8 +78,8 @@ async def get_travel_videos(query: str, max_results: int = 6) -> VideosResponse:
         videos.append(
             VideoItem(
                 video_id=video_id,
-                title=snippet.get("title", "Travel Video"),
-                channel_title=snippet.get("channelTitle", ""),
+                title=html.unescape(snippet.get("title", "Travel Video")),
+                channel_title=html.unescape(snippet.get("channelTitle", "")),
                 published_at=snippet.get("publishedAt", ""),
                 thumbnail_url=thumb_url,
                 video_url=f"https://www.youtube.com/watch?v={video_id}",
