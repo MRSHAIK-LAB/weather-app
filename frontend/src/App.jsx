@@ -19,12 +19,13 @@ import CompareMode from "./components/CompareMode";
 import SavedRecordsPage from "./components/SavedRecordsPage";
 import WeatherBackground from "./components/WeatherBackground";
 import HomeHero from "./components/HomeHero";
-import { getWeatherScene, getWeatherTheme } from "./utils/wmo";
+import { getFoliageSeason, getWeatherScene } from "./utils/wmo";
 
 const STORAGE_UNIT = "pma_weather_unit";
 const STORAGE_THEME = "pma_weather_theme";
 const STORAGE_FAVS = "pma_weather_favorites";
 const STORAGE_RECENT = "pma_weather_recent";
+const STORAGE_SCENE = "pma_weather_scene_preview";
 
 const POPULAR_CITIES = [
   "Bengaluru",
@@ -48,6 +49,11 @@ export default function App() {
   const [activeTab, setActiveTab] = useState("dashboard");
   const [unit, setUnit] = useState(() => localStorage.getItem(STORAGE_UNIT) || "C");
   const [theme, setTheme] = useState(() => localStorage.getItem(STORAGE_THEME) || "light");
+  const [scenePreview, setScenePreview] = useState(
+    () => localStorage.getItem(STORAGE_SCENE) || "auto"
+  );
+  const [windOverride, setWindOverride] = useState(null);
+  const [intensityOverride, setIntensityOverride] = useState(0.75);
   const [aboutOpen, setAboutOpen] = useState(false);
 
   const [favorites, setFavorites] = useState(() => readJsonStorage(STORAGE_FAVS, []));
@@ -74,6 +80,10 @@ export default function App() {
     localStorage.setItem(STORAGE_THEME, theme);
     document.documentElement.setAttribute("data-theme", theme);
   }, [theme]);
+
+  useEffect(() => {
+    localStorage.setItem(STORAGE_SCENE, scenePreview);
+  }, [scenePreview]);
 
   useEffect(() => {
     localStorage.setItem(STORAGE_FAVS, JSON.stringify(favorites));
@@ -216,16 +226,30 @@ export default function App() {
     );
   };
 
-  const weatherScene = currentData?.current
-    ? getWeatherScene(currentData.current.weather_code, currentData.current.is_day)
-    : "home";
-  const weatherThemeClass = currentData?.current
-    ? getWeatherTheme(currentData.current.weather_code, currentData.current.is_day)
-    : "weather-home";
+  const autoScene = currentData?.current
+    ? getWeatherScene(currentData.current.weather_code, currentData.current.is_day, theme)
+    : getWeatherScene(null, true, theme);
+  const weatherScene = scenePreview !== "auto" ? scenePreview : autoScene;
+  const weatherThemeClass = `weather-${weatherScene}`;
+  const effectiveWind =
+    windOverride !== null
+      ? windOverride
+      : currentData?.current?.wind_speed_kmh ?? (weatherScene === "storm" ? 45 : 14);
+  const effectiveWindDir = currentData?.current?.wind_direction_deg ?? 220;
+  const foliageSeason = getFoliageSeason(
+    scenePreview === "auto" ? currentData?.current?.temperature_c : null,
+    weatherScene
+  );
 
   return (
     <div className={`app-shell ${weatherThemeClass}`} data-theme={theme}>
-      <WeatherBackground scene={weatherScene} />
+      <WeatherBackground
+        scene={weatherScene}
+        season={foliageSeason}
+        windSpeed={effectiveWind}
+        windDirection={effectiveWindDir}
+        intensity={intensityOverride}
+      />
       <Header
         activeTab={activeTab}
         onTabChange={setActiveTab}
@@ -273,6 +297,8 @@ export default function App() {
                 <HomeHero
                   popularCities={POPULAR_CITIES}
                   onQuickSearch={(city) => loadWeather({ q: city })}
+                  scene={weatherScene}
+                  windSpeed={effectiveWind}
                 />
               )}
 
@@ -339,7 +365,18 @@ export default function App() {
         </div>
       </main>
 
-      <Footer onOpenAbout={() => setAboutOpen(true)} />
+      <Footer
+        onOpenAbout={() => setAboutOpen(true)}
+        scenePreview={scenePreview}
+        onChangeScenePreview={(s) => {
+          setScenePreview(s);
+          if (s === "auto") setWindOverride(null);
+        }}
+        windSpeed={effectiveWind}
+        onChangeWindSpeed={setWindOverride}
+        intensity={intensityOverride}
+        onChangeIntensity={setIntensityOverride}
+      />
       <AboutModal isOpen={aboutOpen} onClose={() => setAboutOpen(false)} />
     </div>
   );

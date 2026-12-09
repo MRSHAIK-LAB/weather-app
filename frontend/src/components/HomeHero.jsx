@@ -1,5 +1,6 @@
 import React from "react";
 import WeatherIcon from "./WeatherIcon";
+import { sceneToIconProps } from "../utils/wmo";
 
 const FEATURE_TILES = [
   {
@@ -43,13 +44,26 @@ const FEATURE_TILES = [
   },
 ];
 
-export default function HomeHero({ popularCities, onQuickSearch }) {
+export default function HomeHero({
+  popularCities,
+  onQuickSearch,
+  scene = "clear-day",
+  windSpeed = 14,
+}) {
+  const iconProps = sceneToIconProps(scene);
+
   return (
     <div className="home-hero-stack">
       <section className="card hero-card" aria-label="Welcome">
         <div className="hero-content">
           <div className="hero-icon-badge">
-            <WeatherIcon code={2} isDay size={104} label="Animated sun and cloud weather icon" />
+            <WeatherIcon
+              code={iconProps.code}
+              isDay={iconProps.isDay}
+              windSpeed={windSpeed}
+              size={104}
+              label={`Animated ${scene} weather icon`}
+            />
           </div>
 
           <div className="hero-text">

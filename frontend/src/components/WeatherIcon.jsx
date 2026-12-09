@@ -1,6 +1,12 @@
 import React from "react";
 
-export default function WeatherIcon({ code = 0, isDay = true, size = 64, label = "Weather icon" }) {
+export default function WeatherIcon({
+  code = 0,
+  isDay = true,
+  windSpeed = 0,
+  size = 64,
+  label = "Weather icon",
+}) {
   const c = Number(code);
   const isClear = c === 0 || c === 1;
   const isPartlyCloudy = c === 2;
@@ -9,6 +15,7 @@ export default function WeatherIcon({ code = 0, isDay = true, size = 64, label =
   const isRain = (c >= 51 && c <= 67) || (c >= 80 && c <= 82);
   const isSnow = (c >= 71 && c <= 77) || c === 85 || c === 86;
   const isStorm = c >= 95;
+  const showWind = Number(windSpeed || 0) >= 28;
 
   return (
     <svg
@@ -43,7 +50,7 @@ export default function WeatherIcon({ code = 0, isDay = true, size = 64, label =
             cx={isPartlyCloudy ? 23 : 32}
             cy={isPartlyCloudy ? 23 : 32}
             r={isPartlyCloudy ? 14 : 18}
-            fill="rgba(250, 204, 21, 0.22)"
+            fill="rgba(250, 204, 21, 0.26)"
           />
           <circle
             cx={isPartlyCloudy ? 23 : 32}
@@ -83,6 +90,7 @@ export default function WeatherIcon({ code = 0, isDay = true, size = 64, label =
       {/* Moon & Stars */}
       {(isClear || isPartlyCloudy) && !isDay && (
         <g>
+          <circle cx="32" cy="32" r="18" fill="rgba(226, 232, 240, 0.16)" />
           <path
             d={
               isPartlyCloudy
@@ -91,8 +99,8 @@ export default function WeatherIcon({ code = 0, isDay = true, size = 64, label =
             }
             fill="#e2e8f0"
           />
-          <circle className="icon-star-pulse" cx="44" cy="18" r="1.7" fill="#fde047" />
-          <circle className="icon-star-pulse" cx="20" cy="20" r="1.3" fill="#fde047" />
+          <circle className="icon-star-pulse" cx="44" cy="18" r="1.8" fill="#fde047" />
+          <circle className="icon-star-pulse" cx="20" cy="20" r="1.4" fill="#fde047" />
         </g>
       )}
 
@@ -110,7 +118,7 @@ export default function WeatherIcon({ code = 0, isDay = true, size = 64, label =
 
       {/* Fog */}
       {isFog && (
-        <g className="icon-fog-slide" stroke="#94a3b8" strokeWidth="3.5" strokeLinecap="round">
+        <g className="icon-cloud-drift" stroke="#94a3b8" strokeWidth="3.5" strokeLinecap="round">
           <line x1="14" y1="24" x2="50" y2="24" />
           <line x1="10" y1="32" x2="54" y2="32" />
           <line x1="16" y1="40" x2="48" y2="40" />
@@ -129,10 +137,17 @@ export default function WeatherIcon({ code = 0, isDay = true, size = 64, label =
 
       {/* Snowflakes */}
       {isSnow && (
-        <g className="icon-snow-fall" fill="#bae6fd">
-          <circle cx="23" cy="50" r="2.7" />
-          <circle cx="33" cy="53" r="2.7" />
-          <circle cx="43" cy="50" r="2.7" />
+        <g className="icon-snow-fall" stroke="#38bdf8" strokeWidth="1.6" strokeLinecap="round">
+          {[22, 33, 44].map((sx, idx) => {
+            const sy = idx === 1 ? 54 : 50;
+            return (
+              <g key={sx} transform={`translate(${sx}, ${sy})`}>
+                <line x1="0" y1="-3.5" x2="0" y2="3.5" />
+                <line x1="-3" y1="-1.8" x2="3" y2="1.8" />
+                <line x1="-3" y1="1.8" x2="3" y2="-1.8" />
+              </g>
+            );
+          })}
         </g>
       )}
 
@@ -143,6 +158,14 @@ export default function WeatherIcon({ code = 0, isDay = true, size = 64, label =
           points="33,38 26,50 32,50 29,59 41,46 34,46"
           fill="#facc15"
         />
+      )}
+
+      {/* Swirling Wind Lines */}
+      {showWind && (
+        <g className="icon-cloud-drift" stroke="#60a5fa" strokeWidth="2" strokeLinecap="round" fill="none">
+          <path d="M8 50 H36 C40 50 40 44 35 44" />
+          <path d="M12 56 H46 C50 56 50 61 45 61" />
+        </g>
       )}
     </svg>
   );

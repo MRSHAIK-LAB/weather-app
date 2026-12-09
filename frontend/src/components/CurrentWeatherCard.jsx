@@ -68,6 +68,7 @@ export default function CurrentWeatherCard({
           <WeatherIcon
             code={current.weather_code}
             isDay={current.is_day}
+            windSpeed={current.wind_speed_kmh}
             size={96}
             label={`${current.condition} icon`}
           />

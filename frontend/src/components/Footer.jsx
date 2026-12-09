@@ -6,11 +6,30 @@ export const PM_ACCELERATOR_TEXT =
 export const PM_ACCELERATOR_LINKEDIN =
   "https://www.linkedin.com/school/pmaccelerator/";
 
-export default function Footer({ onOpenAbout }) {
+const SCENE_OPTIONS = [
+  { id: "auto", label: "Auto" },
+  { id: "clear-day", label: "Clear" },
+  { id: "clear-night", label: "Night" },
+  { id: "cloudy", label: "Cloudy" },
+  { id: "rain", label: "Rain" },
+  { id: "storm", label: "Storm" },
+  { id: "snow", label: "Snow" },
+  { id: "fog", label: "Fog" },
+];
+
+export default function Footer({
+  onOpenAbout,
+  scenePreview,
+  onChangeScenePreview,
+  windSpeed,
+  onChangeWindSpeed,
+  intensity,
+  onChangeIntensity,
+}) {
   return (
     <footer className="site-footer">
       <div className="container footer-grid">
-        <div style={{ maxWidth: "740px" }}>
+        <div style={{ maxWidth: "700px" }}>
           <p style={{ margin: "0 0 6px", fontWeight: 700, color: "var(--text-primary)" }}>
             About PM Accelerator
           </p>
@@ -35,10 +54,55 @@ export default function Footer({ onOpenAbout }) {
             </button>
           </p>
         </div>
-        <div style={{ textAlign: "left" }}>
+
+        <div className="footer-controls-col">
           <p style={{ margin: 0, fontWeight: 700, color: "var(--text-primary)" }}>
             Developer: SHAIK CHARAN
           </p>
+
+          <div className="scene-preview-bar" role="group" aria-label="Preview weather scene">
+            <span className="scene-preview-label">Preview scene</span>
+            <div className="scene-pill-group">
+              {SCENE_OPTIONS.map((opt) => (
+                <button
+                  key={opt.id}
+                  type="button"
+                  className={`scene-pill ${scenePreview === opt.id ? "active" : ""}`}
+                  aria-pressed={scenePreview === opt.id}
+                  onClick={() => onChangeScenePreview(opt.id)}
+                >
+                  {opt.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="demo-sliders">
+            <label className="slider-field" htmlFor="demo-wind-slider">
+              <span>Wind: {Math.round(windSpeed)} km/h</span>
+              <input
+                id="demo-wind-slider"
+                type="range"
+                min="0"
+                max="80"
+                step="1"
+                value={Math.round(windSpeed)}
+                onChange={(e) => onChangeWindSpeed(Number(e.target.value))}
+              />
+            </label>
+            <label className="slider-field" htmlFor="demo-intensity-slider">
+              <span>Intensity: {Math.round(intensity * 100)}%</span>
+              <input
+                id="demo-intensity-slider"
+                type="range"
+                min="20"
+                max="100"
+                step="5"
+                value={Math.round(intensity * 100)}
+                onChange={(e) => onChangeIntensity(Number(e.target.value) / 100)}
+              />
+            </label>
+          </div>
         </div>
       </div>
     </footer>

@@ -5,9 +5,10 @@
   /* Light theme glassmorphism tokens (high contrast over any sky) */
   --bg-base: #dbeafe;
   --bg-gradient: linear-gradient(155deg, #bae6fd 0%, #e0f2fe 45%, #fef9c3 100%);
-  --surface: rgba(255, 255, 255, 0.78);
-  --surface-solid: rgba(255, 255, 255, 0.95);
-  --surface-muted: rgba(248, 250, 252, 0.74);
+  --surface: rgba(255, 255, 255, 0.68);
+  --footer-surface: rgba(255, 255, 255, 0.44);
+  --surface-solid: rgba(255, 255, 255, 0.94);
+  --surface-muted: rgba(248, 250, 252, 0.66);
   --surface-hover: rgba(241, 245, 249, 0.92);
   --glass-highlight: rgba(255, 255, 255, 0.72);
   --border: rgba(15, 23, 42, 0.11);
@@ -42,9 +43,10 @@
 [data-theme="dark"] {
   --bg-base: #070d1a;
   --bg-gradient: linear-gradient(155deg, #071327 0%, #0f1d38 50%, #172554 100%);
-  --surface: rgba(15, 23, 42, 0.72);
-  --surface-solid: rgba(15, 23, 42, 0.95);
-  --surface-muted: rgba(30, 41, 59, 0.68);
+  --surface: rgba(15, 23, 42, 0.62);
+  --footer-surface: rgba(15, 23, 42, 0.46);
+  --surface-solid: rgba(15, 23, 42, 0.94);
+  --surface-muted: rgba(30, 41, 59, 0.62);
   --surface-hover: rgba(30, 41, 59, 0.9);
   --glass-highlight: rgba(255, 255, 255, 0.08);
   --border: rgba(148, 163, 184, 0.2);
@@ -91,7 +93,7 @@
   --bg-gradient: linear-gradient(160deg, #1e1b4b 0%, #312e81 48%, #334155 100%);
 }
 [data-theme="light"].weather-snow {
-  --bg-gradient: linear-gradient(160deg, #bae6fd 0%, #e0f2fe 52%, #f8fafc 100%);
+  --bg-gradient: linear-gradient(160deg, #60a5fa 0%, #93c5fd 50%, #dbeafe 100%);
 }
 [data-theme="light"].weather-fog {
   --bg-gradient: linear-gradient(160deg, #94a3b8 0%, #cbd5e1 50%, #f1f5f9 100%);
