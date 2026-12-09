@@ -77,7 +77,27 @@ weather-app-pm-accelerator/
 
 ---
 
-## Local Setup
+## Quick Start (One-Click)
+
+Make sure **Python 3.10+** and **Node.js 18+** are installed, then clone and run the launcher for your OS:
+
+```bash
+git clone https://github.com/MRSHAIK-LAB/weather-app-pm-accelerator.git
+cd weather-app-pm-accelerator
+```
+
+- **Windows**: Double-click `run.bat` (or run `.\run.bat` in PowerShell / Command Prompt). To stop both servers, run `stop.bat`.
+- **macOS / Linux**:
+  ```bash
+  chmod +x run.sh
+  ./run.sh
+  ```
+
+The script automatically creates `backend/venv`, installs Python & npm dependencies, creates `.env` files from `.env.example`, launches both servers, waits for `/api/health`, and opens `http://localhost:5173`.
+
+---
+
+## Manual Setup (Alternative)
 
 ### 1. Clone the repository
 ```bash
@@ -88,17 +108,17 @@ cd weather-app-pm-accelerator
 ### 2. Backend Setup (FastAPI)
 ```bash
 cd backend
-python -m venv .venv
+python -m venv venv
 # Windows:
-.venv\Scripts\activate
+venv\Scripts\activate
 # macOS/Linux:
-# source .venv/bin/activate
+# source venv/bin/activate
 
 pip install -r requirements.txt
 cp .env.example .env
 uvicorn app.main:app --reload --port 8000
 ```
-- API Docs: `http://127.0.0.1:8000/docs`
+- API Docs: `http://localhost:8000/docs`
 - Run tests: `pytest -v`
 
 ### 3. Frontend Setup (React + Vite)
@@ -124,7 +144,7 @@ npm run dev
 #### Frontend (`frontend/.env`)
 | Variable | Required | Default / Example | Description |
 | --- | --- | --- | --- |
-| `VITE_API_BASE_URL` | Yes | `http://127.0.0.1:8000` | Base URL of the FastAPI backend |
+| `VITE_API_BASE_URL` | Yes | `http://localhost:8000` | Base URL of the FastAPI backend |
 
 ---
 
